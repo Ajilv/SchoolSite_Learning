@@ -6,8 +6,8 @@ class SchoolClass(models.Model):
         ("HS", "High School (Class 5–10)"),
     ]
     division = models.CharField(max_length=2, choices=DIVISION_CHOICES, default="LP")
-    name = models.CharField(max_length=50)
-    order = models.IntegerField(default=1)
+    name = models.CharField(max_length=50,unique=True)
+    order = models.IntegerField(default=1,unique=True)
     image = models.ImageField(upload_to="class_images/", blank=True, null=True)
 
     def __str__(self):
@@ -24,7 +24,7 @@ class Subject(models.Model):
         return f"{self.school_class.name} - {self.name}"
 
 
-class Section(models.Model):  
+class Section(models.Model):
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name="sections")
     title = models.CharField(max_length=200)
     content = models.TextField(blank=True, null=True)
