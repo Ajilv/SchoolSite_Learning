@@ -35,6 +35,9 @@ class SchoolClassSerializer(serializers.ModelSerializer):
         division = data.get("division")
         order = data.get("order")
 
+        if order is None:
+            raise serializers.ValidationError({"order": "Order is required."})
+
         if order < 1 or order > 10:
             raise serializers.ValidationError("Classes must be between 1 and 10.")
 

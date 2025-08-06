@@ -23,7 +23,7 @@ from SchoolLearn import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('LearningApp.urls')),
+    path('api/',include('LearningApp.urls')),
 
     # JWT Auth
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
